@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Машинка</title>
+  <style>
+    html {
+      height: 100%;
+    }
+
+    body {
+      position: relative;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+
+      background:
+        /* пунктир посреди дороги */
+        repeating-linear-gradient(90deg, #fff 0 50px, transparent 50px 100px)
+          left bottom 73px / 100% 5px no-repeat,
+        /* дорога */
+        linear-gradient(#505050, #3a3a3a)
+          left bottom 30px / 100% 90px no-repeat,
+        /* трава */
+        linear-gradient(#86d06f, #4c9a3c)
+          left bottom / 100% 200px no-repeat,
+        /* солнце со свечением */
+        radial-gradient(circle, #ffe45e 0 34px, rgba(255, 228, 94, .35) 36px, rgba(255, 228, 94, 0) 64px)
+          right 60px top 25px / 130px 130px no-repeat,
+        /* облака */
+        radial-gradient(ellipse 70px 20px at 120px 40px, #fff 0 45%, rgba(255, 255, 255, 0) 100%)
+          0 30px / 600px 90px repeat-x,
+        radial-gradient(ellipse 55px 16px at 150px 40px, #fff 0 45%, rgba(255, 255, 255, 0) 100%)
+          0 110px / 800px 90px repeat-x,
+        /* небо */
+        linear-gradient(#69bff0, #dff4ff);
+    }
+
+    /* Домик */
+    body::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      bottom: 125px;
+      width: 150px;
+      height: 120px;
+      background:
+        linear-gradient(#aee3ff, #7cc4f0) 30px 69px / 22px 22px no-repeat,
+        linear-gradient(#fff, #fff)       26px 65px / 30px 30px no-repeat,
+        linear-gradient(#aee3ff, #7cc4f0) 98px 69px / 22px 22px no-repeat,
+        linear-gradient(#fff, #fff)       94px 65px / 30px 30px no-repeat,
+        linear-gradient(#6d4c41, #6d4c41) 61px 76px / 28px 44px no-repeat,
+        linear-gradient(to bottom right, transparent 50%, #c0392b 50%) 0 0 / 75px 50px no-repeat,
+        linear-gradient(to bottom left,  transparent 50%, #c0392b 50%) 75px 0 / 75px 50px no-repeat,
+        linear-gradient(#8d6e63, #8d6e63) 104px 8px / 12px 28px no-repeat,
+        linear-gradient(#f5e6c8, #f5e6c8) 15px 50px / 120px 70px no-repeat;
+    }
+
+    /* Дерево */
+    body::after {
+      content: "";
+      position: absolute;
+      right: 22%;
+      bottom: 125px;
+      width: 90px;
+      height: 150px;
+      background:
+        radial-gradient(circle at 45px 40px, #2e7d32 0 36px, transparent 37px),
+        radial-gradient(circle at 28px 60px, #388e3c 0 24px, transparent 25px),
+        radial-gradient(circle at 64px 60px, #388e3c 0 24px, transparent 25px),
+        linear-gradient(#6d4c41, #6d4c41) 38px 70px / 14px 80px no-repeat;
+    }
+
+    /* Машинка: ширина 200px */
+    .car {
+      position: absolute;
+      z-index: 1;
+      bottom: 38px;
+      left: calc(100% - 250px); /* правый край машинки в 50px от правого края экрана */
+      width: 200px;
+      height: 76px;
+
+      clip-path: polygon(
+        0 42px, 3px 33px, 10px 28px, 52px 28px,
+        68px 0, 132px 0, 158px 28px,
+        190px 28px, 197px 33px, 200px 42px,
+        200px 76px, 0 76px
+      );
+
+      background:
+        linear-gradient(#fff59d, #fff59d) 188px 34px / 9px 7px no-repeat,
+        linear-gradient(#ff9100, #ff9100) 3px 35px / 7px 7px no-repeat,
+        linear-gradient(#ffcdd2, #ffcdd2) 82px 34px / 12px 3px no-repeat,
+        linear-gradient(#ffcdd2, #ffcdd2) 106px 34px / 12px 3px no-repeat,
+        linear-gradient(#8e1a1a, #8e1a1a) 99px 26px / 2px 30px no-repeat,
+        linear-gradient(#cfefff, #6db9e8) 70px 5px / 28px 21px no-repeat,
+        linear-gradient(#cfefff, #6db9e8) 102px 5px / 28px 21px no-repeat,
+        linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, .25)) 0 30px / 200px 3px no-repeat,
+        linear-gradient(#455a64, #455a64) 0 52px / 200px 6px no-repeat,
+        linear-gradient(#ef5350, #c62828) 0 0 / 200px 58px no-repeat;
+
+      animation: drive 5s ease-out;
+    }
+
+    /* Колёса */
+    .car::before,
+    .car::after {
+      content: "";
+      position: absolute;
+      top: 44px;
+      box-sizing: border-box;
+      width: 30px;
+      height: 30px;
+      border: 5px solid #263238;
+      border-radius: 50%;
+      background:
+        radial-gradient(#37474f 0 3px, transparent 3.5px),
+        repeating-conic-gradient(#cfd8dc 0 45deg, #78909c 0 90deg);
+      animation: spin 5s ease-out;
+    }
+
+    .car::before {
+      left: 30px;
+    }
+
+    .car::after {
+      left: 140px;
+    }
+
+    /* Выезд слева и остановка за 50px до правого края */
+    @keyframes drive {
+      from { left: -200px; }
+      to   { left: calc(100% - 250px); }
+    }
+
+    /* Вращение колёс */
+    @keyframes spin {
+      to { transform: rotate(3600deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="car"></div>
+</body>
+</html>
